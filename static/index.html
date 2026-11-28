@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tester de APIs con validación asistida por IA local (DeepSeek).">
+    <title>AI API Tester</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main>
+        <h1>AI API Tester</h1>
+        <p class="subtitle">Prueba un endpoint y valida su respuesta con IA.</p>
+
+        <form id="api-form">
+            <div class="field">
+                <label for="api_url">URL de la API</label>
+                <input type="text" id="api_url" name="api_url" placeholder="https://jsonplaceholder.typicode.com/posts/1" required>
+            </div>
+            <div class="field">
+                <label for="method">Método</label>
+                <select id="method" name="method">
+                    <option value="GET" selected>GET</option>
+                    <option value="POST">POST</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="headers">Cabeceras (JSON, opcional)</label>
+                <textarea id="headers" name="headers" placeholder='{"Accept": "application/json"}'></textarea>
+            </div>
+            <div class="field">
+                <label for="payload">Payload (JSON, opcional)</label>
+                <textarea id="payload" name="payload" placeholder='{"title": "foo", "body": "bar"}'></textarea>
+            </div>
+            <div class="field">
+                <label for="expected_fields">Campos esperados (separados por comas)</label>
+                <input type="text" id="expected_fields" name="expected_fields" placeholder="userId, id, title, body">
+            </div>
+            <button type="submit" id="submit-button">Probar API</button>
+        </form>
+
+        <h2>Resultado</h2>
+        <pre id="output">El resultado aparecerá aquí...</pre>
+    </main>
+
+    <script src="/static/script.js" defer></script>
+</body>
+</html>
